@@ -13,21 +13,27 @@
     <div id="root"></div>
     <script>
       (() => {
-        const renderDeviceLink = () => {
-          const existing = document.getElementById('authenticated-device-link');
+        const shortcuts = [
+          { id: 'authenticated-people-link', href: '/people.html', text: 'Employees & students', color: '#2563eb', shadow: 'rgba(37,99,235,.25)' },
+          { id: 'authenticated-device-link', href: '/devices.html', text: 'Biometric devices', color: '#16a34a', shadow: 'rgba(22,101,52,.25)' }
+        ];
+        const renderShortcuts = () => {
           const onLoginPage = Boolean(document.querySelector('input[type="password"]'));
-          if (onLoginPage) { existing?.remove(); return; }
-          if (existing || !document.getElementById('root')?.textContent?.trim()) return;
-          const link = document.createElement('a');
-          link.id = 'authenticated-device-link';
-          link.href = '/devices.html';
-          link.textContent = 'Biometric devices';
-          Object.assign(link.style, { position: 'fixed', right: '24px', bottom: '78px', zIndex: '30', borderRadius: '999px', background: '#16a34a', color: '#fff', padding: '13px 18px', font: '600 14px system-ui', textDecoration: 'none', boxShadow: '0 12px 24px rgba(22,101,52,.25)' });
-          document.body.appendChild(link);
+          shortcuts.forEach((shortcut, index) => {
+            const existing = document.getElementById(shortcut.id);
+            if (onLoginPage) { existing?.remove(); return; }
+            if (existing || !document.getElementById('root')?.textContent?.trim()) return;
+            const link = document.createElement('a');
+            link.id = shortcut.id;
+            link.href = shortcut.href;
+            link.textContent = shortcut.text;
+            Object.assign(link.style, { position: 'fixed', right: '24px', bottom: `${78 + index * 54}px`, zIndex: '30', borderRadius: '999px', background: shortcut.color, color: '#fff', padding: '13px 18px', font: '600 14px system-ui', textDecoration: 'none', boxShadow: `0 12px 24px ${shortcut.shadow}` });
+            document.body.appendChild(link);
+          });
         };
-        renderDeviceLink();
-        new MutationObserver(renderDeviceLink).observe(document.getElementById('root'), { childList: true, subtree: true });
-        window.setInterval(renderDeviceLink, 500);
+        renderShortcuts();
+        new MutationObserver(renderShortcuts).observe(document.getElementById('root'), { childList: true, subtree: true });
+        window.setInterval(renderShortcuts, 500);
       })();
     </script>
     <script type="module" src="/src/main.jsx"></script>
