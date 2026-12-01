@@ -44,12 +44,8 @@
           if (!menu) {
             const panel = document.createElement('div');
             panel.id = menuId;
-            Object.assign(panel.style, { position: 'fixed', top: '74px', right: '24px', zIndex: '39', minWidth: '210px', padding: '8px', borderRadius: '14px', background: '#fff', border: '1px solid #e2e8f0', boxShadow: '0 16px 32px rgba(15,23,42,.2)', display: 'none' });
-            const link = document.createElement('a');
-            link.href = '/control-panel.html';
-            link.textContent = 'Admin control panel';
-            Object.assign(link.style, { display: 'block', color: '#172033', padding: '11px 12px', borderRadius: '9px', font: '700 14px system-ui', textDecoration: 'none' });
-            panel.appendChild(link);
+            Object.assign(panel.style, { position: 'fixed', top: '74px', right: '24px', zIndex: '39', minWidth: '230px', padding: '8px', borderRadius: '14px', background: '#fff', border: '1px solid #e2e8f0', boxShadow: '0 16px 32px rgba(15,23,42,.2)', display: 'none' });
+            [{ text: 'Admin control panel', href: '/control-panel.html' }, { text: 'Admin profile', href: '/admin-profile.html' }].forEach(itemData => { const item = document.createElement('a'); item.href = itemData.href; item.textContent = itemData.text; Object.assign(item.style, { display: 'block', color: '#172033', padding: '11px 12px', borderRadius: '9px', font: '700 14px system-ui', textDecoration: 'none' }); panel.appendChild(item); });
             document.body.appendChild(panel);
           }
           if (!theme) {
