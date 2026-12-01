@@ -20,33 +20,45 @@
     <div id="root"></div>
     <script>
       (() => {
+        const controlId = 'authenticated-control-panel-link';
+        const themeId = 'authenticated-theme-toggle';
+        const menuItemId = 'admin-control-panel-menu-item';
+        const isMoreButton = (element) => { const text = (element.textContent || '').trim().toLowerCase(); const label = `${element.getAttribute('aria-label') || ''} ${element.getAttribute('title') || ''}`.toLowerCase(); return text === '⋮' || text === '⋯' || label.includes('more') || label.includes('menu'); };
+        const addControlPanelToMenu = () => {
+          const existing = document.getElementById(menuItemId);
+          const menu = [...document.querySelectorAll('[role="menu"], [role="listbox"], ul, ol, div')].find(element => { const style = getComputedStyle(element); return style.display !== 'none' && style.visibility !== 'hidden' && element.getBoundingClientRect().width > 0 && element.getBoundingClientRect().height > 0 && element.querySelector('button, a'); });
+          if (!menu) { existing?.remove(); return; }
+          if (existing && menu.contains(existing)) return;
+          existing?.remove();
+          const item = document.createElement('button');
+          item.id = menuItemId;
+          item.type = 'button';
+          item.textContent = 'Admin control panel';
+          Object.assign(item.style, { display: 'block', width: '100%', border: '0', background: 'transparent', color: 'inherit', textAlign: 'left', padding: '10px 14px', font: 'inherit', cursor: 'pointer' });
+          item.onclick = () => { window.location.href = '/control-panel.html'; };
+          menu.appendChild(item);
+        };
         const renderControls = () => {
           const onLoginPage = Boolean(document.querySelector('input[type="password"]'));
-          const controlId = 'authenticated-control-panel-link';
-          const themeId = 'authenticated-theme-toggle';
           const control = document.getElementById(controlId);
           const theme = document.getElementById(themeId);
-          if (onLoginPage) { control?.remove(); theme?.remove(); document.body.removeAttribute('data-theme'); return; }
+          if (onLoginPage) { control?.remove(); theme?.remove(); document.getElementById(menuItemId)?.remove(); document.body.removeAttribute('data-theme'); return; }
           if (!document.getElementById('root')?.textContent?.trim()) return;
-          if (!control) {
-            const link = document.createElement('a');
-            link.id = controlId;
-            link.href = '/control-panel.html';
-            link.textContent = 'Admin control panel';
-            Object.assign(link.style, { position: 'fixed', top: '24px', right: '24px', zIndex: '30', borderRadius: '999px', background: '#0f172a', color: '#fff', padding: '13px 18px', font: '700 14px system-ui', textDecoration: 'none', boxShadow: '0 12px 24px rgba(15,23,42,.28)' });
-            document.body.appendChild(link);
-          }
+          control?.remove();
           if (!theme) {
             const button = document.createElement('button');
             button.id = themeId;
             button.type = 'button';
             button.textContent = localStorage.getItem('ghana-attendance-theme') === 'dark' ? '☀️ Light theme' : '🌙 Dark theme';
-            Object.assign(button.style, { position: 'fixed', top: '78px', right: '24px', zIndex: '30', border: '0', borderRadius: '999px', background: '#2563eb', color: '#fff', padding: '11px 15px', font: '700 13px system-ui', cursor: 'pointer', boxShadow: '0 10px 20px rgba(37,99,235,.25)' });
+            Object.assign(button.style, { position: 'fixed', top: '24px', right: '24px', zIndex: '30', border: '0', borderRadius: '999px', background: '#2563eb', color: '#fff', padding: '11px 15px', font: '700 13px system-ui', cursor: 'pointer', boxShadow: '0 10px 20px rgba(37,99,235,.25)' });
             button.onclick = () => { const dark = document.body.dataset.theme !== 'dark'; document.body.dataset.theme = dark ? 'dark' : 'light'; localStorage.setItem('ghana-attendance-theme', dark ? 'dark' : 'light'); button.textContent = dark ? '☀️ Light theme' : '🌙 Dark theme'; };
             document.body.appendChild(button);
           }
           if (localStorage.getItem('ghana-attendance-theme') === 'dark') document.body.dataset.theme = 'dark';
           document.querySelectorAll('button').forEach(button => { if (button.textContent.trim().toLowerCase() === 'reports') button.style.display = 'none'; });
+          const moreButton = [...document.querySelectorAll('button,[role="button"]')].find(isMoreButton);
+          if (moreButton) { moreButton.addEventListener('click', () => window.setTimeout(addControlPanelToMenu, 0), { once: true }); }
+          addControlPanelToMenu();
         };
         renderControls();
         new MutationObserver(renderControls).observe(document.getElementById('root'), { childList: true, subtree: true });
