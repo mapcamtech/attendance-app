@@ -5,6 +5,8 @@ import { config } from './config.js';
 import healthRouter from './routes/health.js';
 import authRouter from './routes/auth.js';
 import deviceGatewayRouter from './routes/deviceGateway.js';
+import dashboardRouter from './routes/dashboard.js';
+import reportsRouter from './routes/reports.js';
 
 export const app = express();
 
@@ -16,6 +18,8 @@ app.get('/', (_req, res) => res.json({ name: 'Ghana Attendance API', version: '0
 app.use('/health', healthRouter);
 app.use('/api/auth', authRouter);
 app.use('/api/device-gateway', deviceGatewayRouter);
+app.use('/api/dashboard', dashboardRouter);
+app.use('/api/reports', reportsRouter);
 
 app.use((err, _req, res, _next) => {
   console.error(err);
