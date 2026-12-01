@@ -8,11 +8,17 @@ import { decryptMfaSecret, encryptMfaSecret, generateMfaSecret, qrCodeDataUrl, v
 
 const router = Router();
 
+const sixDigitCode = z.preprocess((value) => {
+  if (value === undefined || value === null) return undefined;
+  const normalized = String(value).replace(/\\D/g, '');
+  return normalized || undefined;
+}, z.string().length(6).optional());
+
 const loginSchema = z.object({
   organizationSlug: z.string().min(2).max(120),
   email: z.string().email(),
   password: z.string().min(1),
-  mfaCode: z.preprocess((value) => value === '' ? undefined : value, z.string().regex(/^\\d{6}$/).optional()),
+  mfaCode: sixDigitCode,
 });
 
 function publicUser(user) {
@@ -60,8 +66,8 @@ router.post('/mfa/setup', authenticateMfaToken, async (req, res) => {
 });
 
 router.post('/mfa/enable', authenticateMfaToken, async (req, res) => {
-  const parsed = z.object({ code: z.string().regex(/^\\d{6}$/) }).safeParse(req.body);
-  if (!parsed.success) return res.status(400).json({ error: 'A six-digit authenticator code is required' });
+  const parsed = z.object({ code: sixDigitCode }).safeParse(req.body);
+  if (!parsed.success || !parsed.data.code) return res.status(400).json({ error: 'A six-digit authenticator code is required' });
 
   const result = await query(`SELECT id, organization_id, email, role, first_name, last_name, mfa_secret_encrypted FROM users WHERE id = $1 AND status = 'active'`, [req.auth.sub]);
   const user = result.rows[0];

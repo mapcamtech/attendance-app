@@ -13,7 +13,7 @@ function Login({ onLogin }) {
     event.preventDefault();
     setError('');
     const payload = { organizationSlug: form.organizationSlug, email: form.email, password: form.password };
-    if (form.mfaCode) payload.mfaCode = form.mfaCode;
+    if (form.mfaCode) payload.mfaCode = form.mfaCode.replace(/\\D/g, '');
     const response = await fetch('/api/auth/login', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
     const data = await response.json();
     if (!response.ok) return setError(data.error || 'Login failed');
@@ -37,7 +37,7 @@ function Login({ onLogin }) {
   async function enableMfa(event) {
     event.preventDefault();
     setError('');
-    const response = await fetch('/api/auth/mfa/enable', { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${setupToken}` }, body: JSON.stringify({ code: form.mfaCode }) });
+    const response = await fetch('/api/auth/mfa/enable', { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${setupToken}` }, body: JSON.stringify({ code: form.mfaCode.replace(/\\D/g, '') }) });
     const data = await response.json();
     if (!response.ok) return setError(data.error || 'MFA verification failed');
     localStorage.setItem('token', data.accessToken);
