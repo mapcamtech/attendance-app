@@ -7,29 +7,48 @@
     <style>
       .auth-shell button[type="submit"], .auth-panel button[type="submit"] { pointer-events: auto !important; position: relative; z-index: 50; cursor: pointer !important; }
       .auth-shell form, .auth-panel form { position: relative; z-index: 10; }
+      body[data-theme="dark"] { background: #0f172a !important; color: #e2e8f0 !important; }
+      body[data-theme="dark"] #root, body[data-theme="dark"] #root * { color-scheme: dark; }
+      body[data-theme="dark"] #root [class*="bg-white"], body[data-theme="dark"] #root [class*="bg-slate"], body[data-theme="dark"] #root [class*="bg-gray"] { background-color: #1e293b !important; }
+      body[data-theme="dark"] #root input, body[data-theme="dark"] #root select, body[data-theme="dark"] #root textarea { background: #0f172a !important; color: #e2e8f0 !important; border-color: #475569 !important; }
+      body[data-theme="dark"] #root [class*="text-slate-500"], body[data-theme="dark"] #root [class*="text-gray-500"] { color: #94a3b8 !important; }
     </style>
   </head>
   <body>
     <div id="root"></div>
     <script>
       (() => {
-        const renderControlPanelLink = () => {
-          const existing = document.getElementById('authenticated-control-panel-link');
+        const renderControls = () => {
           const onLoginPage = Boolean(document.querySelector('input[type="password"]'));
-          if (onLoginPage) { existing?.remove(); return; }
-          if (existing || !document.getElementById('root')?.textContent?.trim()) return;
-          const link = document.createElement('a');
-          link.id = 'authenticated-control-panel-link';
-          link.href = '/control-panel.html';
-          link.textContent = 'Admin control panel';
-          Object.assign(link.style, { position: 'fixed', top: '24px', right: '24px', zIndex: '30', borderRadius: '999px', background: '#0f172a', color: '#fff', padding: '13px 18px', font: '700 14px system-ui', textDecoration: 'none', boxShadow: '0 12px 24px rgba(15,23,42,.28)' });
-          document.body.appendChild(link);
+          const controlId = 'authenticated-control-panel-link';
+          const themeId = 'authenticated-theme-toggle';
+          const control = document.getElementById(controlId);
+          const theme = document.getElementById(themeId);
+          if (onLoginPage) { control?.remove(); theme?.remove(); document.body.removeAttribute('data-theme'); return; }
+          if (!document.getElementById('root')?.textContent?.trim()) return;
+          if (!control) {
+            const link = document.createElement('a');
+            link.id = controlId;
+            link.href = '/control-panel.html';
+            link.textContent = 'Admin control panel';
+            Object.assign(link.style, { position: 'fixed', top: '24px', right: '24px', zIndex: '30', borderRadius: '999px', background: '#0f172a', color: '#fff', padding: '13px 18px', font: '700 14px system-ui', textDecoration: 'none', boxShadow: '0 12px 24px rgba(15,23,42,.28)' });
+            document.body.appendChild(link);
+          }
+          if (!theme) {
+            const button = document.createElement('button');
+            button.id = themeId;
+            button.type = 'button';
+            button.textContent = localStorage.getItem('ghana-attendance-theme') === 'dark' ? '☀️ Light theme' : '🌙 Dark theme';
+            Object.assign(button.style, { position: 'fixed', top: '78px', right: '24px', zIndex: '30', border: '0', borderRadius: '999px', background: '#2563eb', color: '#fff', padding: '11px 15px', font: '700 13px system-ui', cursor: 'pointer', boxShadow: '0 10px 20px rgba(37,99,235,.25)' });
+            button.onclick = () => { const dark = document.body.dataset.theme !== 'dark'; document.body.dataset.theme = dark ? 'dark' : 'light'; localStorage.setItem('ghana-attendance-theme', dark ? 'dark' : 'light'); button.textContent = dark ? '☀️ Light theme' : '🌙 Dark theme'; };
+            document.body.appendChild(button);
+          }
+          if (localStorage.getItem('ghana-attendance-theme') === 'dark') document.body.dataset.theme = 'dark';
+          document.querySelectorAll('button').forEach(button => { if (button.textContent.trim().toLowerCase() === 'reports') button.style.display = 'none'; });
         };
-        const hideReportsButton = () => { document.querySelectorAll('button').forEach(button => { if (button.textContent.trim().toLowerCase() === 'reports') button.style.display = 'none'; }); };
-        const refresh = () => { renderControlPanelLink(); hideReportsButton(); };
-        refresh();
-        new MutationObserver(refresh).observe(document.getElementById('root'), { childList: true, subtree: true });
-        window.setInterval(refresh, 500);
+        renderControls();
+        new MutationObserver(renderControls).observe(document.getElementById('root'), { childList: true, subtree: true });
+        window.setInterval(renderControls, 500);
       })();
     </script>
     <script type="module" src="/src/main.jsx"></script>
