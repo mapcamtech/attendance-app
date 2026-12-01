@@ -12,7 +12,7 @@ const loginSchema = z.object({
   organizationSlug: z.string().min(2).max(120),
   email: z.string().email(),
   password: z.string().min(1),
-  mfaCode: z.string().regex(/^\\d{6}$/).optional(),
+  mfaCode: z.preprocess((value) => value === '' ? undefined : value, z.string().regex(/^\\d{6}$/).optional()),
 });
 
 function publicUser(user) {

@@ -12,7 +12,9 @@ function Login({ onLogin }) {
   async function submit(event) {
     event.preventDefault();
     setError('');
-    const response = await fetch('/api/auth/login', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(form) });
+    const payload = { organizationSlug: form.organizationSlug, email: form.email, password: form.password };
+    if (form.mfaCode) payload.mfaCode = form.mfaCode;
+    const response = await fetch('/api/auth/login', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
     const data = await response.json();
     if (!response.ok) return setError(data.error || 'Login failed');
     if (data.mfaSetupRequired) {
