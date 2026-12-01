@@ -11,6 +11,24 @@
   </head>
   <body>
     <div id="root"></div>
+    <script>
+      (() => {
+        const tokenKey = 'ghana_attendance_token';
+        const renderDeviceLink = () => {
+          const existing = document.getElementById('authenticated-device-link');
+          if (!localStorage.getItem(tokenKey)) { existing?.remove(); return; }
+          if (existing) return;
+          const link = document.createElement('a');
+          link.id = 'authenticated-device-link';
+          link.href = '/devices.html';
+          link.textContent = 'Biometric devices';
+          Object.assign(link.style, { position: 'fixed', right: '24px', bottom: '78px', zIndex: '30', borderRadius: '999px', background: '#16a34a', color: '#fff', padding: '13px 18px', font: '600 14px system-ui', textDecoration: 'none', boxShadow: '0 12px 24px rgba(22,101,52,.25)' });
+          document.body.appendChild(link);
+        };
+        renderDeviceLink();
+        window.setInterval(renderDeviceLink, 1000);
+      })();
+    </script>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>
