@@ -13,6 +13,8 @@ input { width: 100%; border: 1px solid #cbd5e1; border-radius: 10px; padding: 12
 button { border: 0; border-radius: 10px; padding: 12px 16px; background: #1463ff; color: #fff; cursor: pointer; font-weight: 700; }
 button.secondary { background: #e8eef8; color: #172033; margin-left: 12px; }
 .error { color: #b42318; background: #fff1f0; padding: 12px; border-radius: 8px; }
+.qr { display: block; width: 220px; height: 220px; margin: 20px auto; }
+.manual-key { word-break: break-all; font-family: monospace; font-size: .85rem; }
 .topbar { display: flex; align-items: flex-start; justify-content: space-between; gap: 24px; margin-bottom: 28px; }
 .user-area { display: flex; align-items: center; font-weight: 700; }
 .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 24px; }

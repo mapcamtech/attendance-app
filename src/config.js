@@ -1,6 +1,7 @@
 import 'dotenv/config';
 
 const required = ['DATABASE_URL', 'JWT_SECRET'];
+if (process.env.MFA_REQUIRED === 'true') required.push('MFA_ENCRYPTION_KEY');
 for (const name of required) {
   if (!process.env[name]) throw new Error(`Missing required environment variable: ${name}`);
 }
@@ -11,5 +12,7 @@ export const config = {
   databaseUrl: process.env.DATABASE_URL,
   jwtSecret: process.env.JWT_SECRET,
   jwtExpiresIn: process.env.JWT_EXPIRES_IN || '15m',
+  mfaRequired: process.env.MFA_REQUIRED === 'true',
+  mfaEncryptionKey: process.env.MFA_ENCRYPTION_KEY || '',
   corsOrigin: process.env.CORS_ORIGIN || false,
 };
