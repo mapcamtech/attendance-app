@@ -7,6 +7,7 @@ import authRouter from './routes/auth.js';
 import deviceGatewayRouter from './routes/deviceGateway.js';
 import dashboardRouter from './routes/dashboard.js';
 import reportsRouter from './routes/reports.js';
+import peopleRouter from './routes/people.js';
 
 export const app = express();
 
@@ -20,6 +21,7 @@ app.use('/api/auth', authRouter);
 app.use('/api/device-gateway', deviceGatewayRouter);
 app.use('/api/dashboard', dashboardRouter);
 app.use('/api/reports', reportsRouter);
+app.use('/api/people', peopleRouter);
 
 app.use((err, _req, res, _next) => {
   console.error(err);
