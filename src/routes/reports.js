@@ -1,5 +1,5 @@
 import { Router } from 'express';
-import ExcelJS from 'exceljs';
+import ExcelJS from 'exceljs-hardened';
 import PDFDocument from 'pdfkit';
 import { z } from 'zod';
 import { authenticate, requireRole } from '../auth.js';
