@@ -25,9 +25,11 @@
           Object.assign(link.style, { position: 'fixed', top: '24px', right: '24px', zIndex: '30', borderRadius: '999px', background: '#0f172a', color: '#fff', padding: '13px 18px', font: '700 14px system-ui', textDecoration: 'none', boxShadow: '0 12px 24px rgba(15,23,42,.28)' });
           document.body.appendChild(link);
         };
-        renderControlPanelLink();
-        new MutationObserver(renderControlPanelLink).observe(document.getElementById('root'), { childList: true, subtree: true });
-        window.setInterval(renderControlPanelLink, 500);
+        const hideReportsButton = () => { document.querySelectorAll('button').forEach(button => { if (button.textContent.trim().toLowerCase() === 'reports') button.style.display = 'none'; }); };
+        const refresh = () => { renderControlPanelLink(); hideReportsButton(); };
+        refresh();
+        new MutationObserver(refresh).observe(document.getElementById('root'), { childList: true, subtree: true });
+        window.setInterval(refresh, 500);
       })();
     </script>
     <script type="module" src="/src/main.jsx"></script>
