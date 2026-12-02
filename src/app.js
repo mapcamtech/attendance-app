@@ -4,6 +4,7 @@ import helmet from 'helmet';
 import { config } from './config.js';
 import healthRouter from './routes/health.js';
 import authRouter from './routes/auth.js';
+import signupRouter from './routes/signup.js';
 import deviceGatewayRouter from './routes/deviceGateway.js';
 import dashboardRouter from './routes/dashboard.js';
 import reportsRouter from './routes/reports.js';
@@ -18,6 +19,7 @@ app.use(express.json({ limit: '1mb' }));
 
 app.get('/', (_req, res) => res.json({ name: 'Ghana Attendance API', version: '0.1.0' }));
 app.use('/health', healthRouter);
+app.use('/api/auth', signupRouter);
 app.use('/api/auth', authRouter);
 app.use('/api/device-gateway', deviceGatewayRouter);
 app.use('/api/dashboard', dashboardRouter);
