@@ -5,12 +5,33 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Ghana Attendance</title>
     <style>
+      :root { font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; color: #172033; background: #eef2ff; }
+      * { box-sizing: border-box; }
+      body { margin: 0; min-width: 320px; background: radial-gradient(circle at 15% 10%, rgba(147,197,253,.3), transparent 32%), radial-gradient(circle at 90% 0%, rgba(196,181,253,.28), transparent 30%), #f8fafc; }
+      #root { min-height: 100vh; }
+      #root > div { min-height: 100vh; }
+      #root header { position: relative; border-bottom: 1px solid rgba(148,163,184,.18); background: rgba(255,255,255,.72); backdrop-filter: blur(18px); }
+      #root main { max-width: 1440px; margin: 0 auto; }
+      #root h1 { letter-spacing: -.035em; font-weight: 850; }
+      #root h2, #root h3 { letter-spacing: -.02em; font-weight: 800; }
+      #root section, #root article, #root [class*="card"] { border-radius: 22px; box-shadow: 0 18px 50px rgba(30,41,59,.07); }
+      #root table { border-collapse: separate; border-spacing: 0; overflow: hidden; border-radius: 16px; box-shadow: 0 12px 34px rgba(30,41,59,.06); }
+      #root th { background: #f1f5f9; color: #475569; font-size: 12px; letter-spacing: .06em; text-transform: uppercase; }
+      #root td, #root th { padding: 13px 15px; border-bottom: 1px solid #e2e8f0; }
+      #root button { border-radius: 12px; font-weight: 750; transition: transform .16s ease, box-shadow .16s ease, background .16s ease; }
+      #root button:hover { transform: translateY(-1px); box-shadow: 0 10px 20px rgba(37,99,235,.16); }
+      #root input, #root select, #root textarea { border-radius: 12px; border: 1px solid #dbe3ef; background: rgba(255,255,255,.9); padding: 11px 13px; outline: none; transition: border .16s, box-shadow .16s; }
+      #root input:focus, #root select:focus, #root textarea:focus { border-color: #60a5fa; box-shadow: 0 0 0 4px rgba(96,165,250,.16); }
       .auth-shell button[type="submit"], .auth-panel button[type="submit"] { pointer-events: auto !important; position: relative; z-index: 50; cursor: pointer !important; }
       .auth-shell form, .auth-panel form { position: relative; z-index: 10; }
       body[data-theme="dark"] { background: #0f172a !important; color: #e2e8f0 !important; }
       body[data-theme="dark"] #root, body[data-theme="dark"] #root * { color-scheme: dark; }
+      body[data-theme="dark"] #root header { background: rgba(15,23,42,.78); border-color: rgba(71,85,105,.55); }
+      body[data-theme="dark"] #root section, body[data-theme="dark"] #root article, body[data-theme="dark"] #root [class*="card"] { box-shadow: 0 18px 50px rgba(0,0,0,.22); }
       body[data-theme="dark"] #root [class*="bg-white"], body[data-theme="dark"] #root [class*="bg-slate"], body[data-theme="dark"] #root [class*="bg-gray"] { background-color: #1e293b !important; }
       body[data-theme="dark"] #root input, body[data-theme="dark"] #root select, body[data-theme="dark"] #root textarea { background: #0f172a !important; color: #e2e8f0 !important; border-color: #475569 !important; }
+      body[data-theme="dark"] #root th { background: #334155; color: #cbd5e1; }
+      body[data-theme="dark"] #root td { border-color: #334155; }
       body[data-theme="dark"] #root button:not(:disabled) { background-color: #334155 !important; color: #f8fafc !important; border-color: #64748b !important; }
       body[data-theme="dark"] #root button:not(:disabled):hover { background-color: #475569 !important; color: #ffffff !important; }
       body[data-theme="dark"] #root [class*="text-slate-500"], body[data-theme="dark"] #root [class*="text-gray-500"] { color: #94a3b8 !important; }
@@ -18,6 +39,7 @@
       #admin-dashboard-brand-name { position: fixed; left: 82px; top: 35px; z-index: 35; max-width: 300px; color: #0f172a; font: 800 17px system-ui; }
       body[data-theme="dark"] #admin-dashboard-brand-name { color: #f8fafc; }
       #admin-dashboard-brand-bg { position: fixed; inset: 0; z-index: -1; background-position: center; background-size: cover; opacity: .12; pointer-events: none; }
+      @media (max-width: 700px) { #root main { padding-left: 16px !important; padding-right: 16px !important; } #root table { display: block; overflow-x: auto; } }
     </style>
   </head>
   <body>
