@@ -1,0 +1,1 @@
+The main authenticated dashboard uses one responsive sidebar for navigation. The deployment injects the stylesheet and script into the dashboard shell only, preserving the public login page.
