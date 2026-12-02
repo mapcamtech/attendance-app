@@ -8,6 +8,7 @@ import deviceGatewayRouter from './routes/deviceGateway.js';
 import dashboardRouter from './routes/dashboard.js';
 import reportsRouter from './routes/reports.js';
 import peopleRouter from './routes/people.js';
+import modulesRouter from './routes/modules.js';
 
 export const app = express();
 
@@ -22,6 +23,7 @@ app.use('/api/device-gateway', deviceGatewayRouter);
 app.use('/api/dashboard', dashboardRouter);
 app.use('/api/reports', reportsRouter);
 app.use('/api/people', peopleRouter);
+app.use('/api/modules', modulesRouter);
 
 app.use((err, _req, res, _next) => {
   console.error(err);

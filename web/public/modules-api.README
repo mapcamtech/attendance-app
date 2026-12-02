@@ -1,0 +1,1 @@
+The dashboard module pages load modules-api.js during deployment. It synchronizes the people, shift, HR/payroll, SMS, branding, and admin-profile browser documents with the authenticated PostgreSQL API. API credentials are never stored in this file.
